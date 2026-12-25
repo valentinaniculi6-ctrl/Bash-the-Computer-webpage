@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruffle Flash Arcade</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      /* Gradiente blu notte / viola stile Ruffle */
+      background: radial-gradient(circle at top left, #2b1d4c 0%, #191932 55%, #0f0f20 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superiore con logo Ruffle a sinistra */
+    header {
+      width: 100%;
+      padding: 22px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .brand img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #ffad33;
+      text-transform: uppercase;
+    }
+
+    /* Pulsante per tornare al menu (visibile solo mentre giochi) */
+    #back-btn {
+      display: none;
+      background: rgba(255, 173, 51, 0.15);
+      color: #ffad33;
+      border: 2px solid #ffad33;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    #back-btn:hover {
+      background: #ffad33;
+      color: #191932;
+    }
+
+    /* Contenitore centrale per la griglia */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Griglia 3x2 di caselle trasparenti */
+    #games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 2px solid rgba(255, 173, 51, 0.25);
+      border-radius: 14px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .game-card:hover {
+      background: rgba(255, 173, 51, 0.12);
+      border-color: #ffad33;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .game-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 16px;
+    }
+
+    .game-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .game-year {
+      font-size: 0.9rem;
+      color: #ffad33;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* Schermata di gioco Ruffle */
+    #player-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 840px;
+    }
+
+    #current-game-title {
+      font-size: 1.3rem;
+      color: #ffad33;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    #ruffle-container {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 75vh;
+      background: #000000;
+      border: 2px solid rgba(255, 173, 51, 0.4);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    /* Adattamento su schermi medi e smartphone */
+    @media (max-width: 780px) {
+      #games-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #games-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA IN ALTO A SINISTRA CON LOGO RUFFLE -->
+  <header>
+    <div class="brand" onclick="goBack()">
+      <img src="ruffle-logo.png" alt="Ruffle Logo" onerror="this.style.display='none'">
+      <span class="brand-title">Ruffle Arcade</span>
+    </div>
+    <button id="back-btn" onclick="goBack()">← BACK TO GAMES</button>
+  </header>
+
+  <main>
+    <!-- GRIGLIA 6 CASELLE TRASPARENTI -->
+    <div id="games-grid">
+
+      <div class="game-card" onclick="startGame('Interactive Buddy (2005)', './interactive-buddy.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Interactive Buddy</div>
+        <div class="game-year">2005</div>
+      </div>
+
+      <div class="game-card" onclick="startGame('Line Rider (2006)', './line-rider.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Line Rider</div>
+        <div class="game-year">2006</div>
+      </div>
+
+      <div class="game-card" onclick="startGame('Bash the Computer (2004)', './bash-pc.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Bash the Computer</div>
+        <div class="game-year">2004</div>
+      </div>
+
+      <div class="game-card" onclick="startGame('Pac-Man (2005)', './pac-man.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Pac-Man</div>
+        <div class="game-year">2005</div>
+      </div>
+
+      <div class="game-card" onclick="startGame('Escaping the Prison (2010)', './escaping-the-prison.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Escaping the Prison</div>
+        <div class="game-year">2010</div>
+      </div>
+
+      <div class="game-card" onclick="startGame('Super Mario Flash (2007)', './super-mario-flash.swf')">
+        <img src="ruffle-logo.png" alt="Ruffle">
+        <div class="game-name">Super Mario Flash</div>
+        <div class="game-year">2007</div>
+      </div>
+
+    </div>
+
+    <!-- CONTENITORE DI GIOCO -->
+    <div id="player-screen">
+      <div id="current-game-title"></div>
+      <div id="ruffle-container"></div>
+    </div>
+  </main>
+
+  <script>
+    // Caricamento sicuro di Ruffle da unpkg
+    const ruffleDomain = ["unpkg", "com"].join(".");
+    const ruffleScript = document.createElement("script");
+    ruffleScript.src = window.location.protocol + "//" + ruffleDomain + "/@ruffle-rs/ruffle";
+    document.head.appendChild(ruffleScript);
+
+    const gamesGrid = document.getElementById('games-grid');
+    const playerScreen = document.getElementById('player-screen');
+    const backBtn = document.getElementById('back-btn');
+    const container = document.getElementById('ruffle-container');
+    const gameTitle = document.getElementById('current-game-title');
+
+    function startGame(title, swfPath) {
+      if (!window.RufflePlayer) {
+        alert("Loading Ruffle emulator, please try again in 2 seconds!");
+        return;
+      }
+
+      gamesGrid.style.display = 'none';
+      playerScreen.style.display = 'flex';
+      backBtn.style.display = 'inline-block';
+      gameTitle.textContent = title;
+
+      // Svuota eventuale gioco precedente e carica il nuovo SWF
+      container.innerHTML = "";
+      const ruffle = window.RufflePlayer.newest();
+      const player = ruffle.createPlayer();
+      player.style.width = "100%";
+      player.style.height = "100%";
+      container.appendChild(player);
+
+      player.load(swfPath);
+    }
+
+    function goBack() {
+      container.innerHTML = "";
+      playerScreen.style.display = 'none';
+      backBtn.style.display = 'none';
+      gamesGrid.style.display = 'grid';
+    }
+  </script>
+
+</body>
+</html>
